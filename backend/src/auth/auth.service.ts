@@ -46,7 +46,6 @@ export class AuthService {
       throw new UnauthorizedException('Correo o contraseña incorrectos');
     }
 
-    // Firmar el token JWT con la información del usuario
     const accessToken = await this.jwtService.signAsync({ 
       sub: usuarioEncontrado.id,
     });
