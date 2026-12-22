@@ -1,7 +1,6 @@
 import { useState, type SubmitEvent } from "react"
 import { Link } from "react-router"
-
-const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+import { formatoEmail } from "../utils/validaciones"
 
 function LoginPage() {
   const [email, setEmail] = useState('')
