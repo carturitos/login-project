@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent } from "react"
 import { Link } from "react-router"
 
+const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function LoginPage() {
   const [email, setEmail] = useState('')
@@ -9,7 +10,7 @@ function LoginPage() {
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!email) {
+    if (!formatoEmail.test(email)) {
       setError('El correo no es válido')
       return
     }
@@ -23,7 +24,7 @@ function LoginPage() {
   return (
     <>
       <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
+      <form noValidate onSubmit={handleSubmit}>
 
         <label htmlFor="email">Email</label>
         <input
